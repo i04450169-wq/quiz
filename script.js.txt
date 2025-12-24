@@ -1,0 +1,58 @@
+const quiz = [
+  {
+    q: "اسمي إيه؟",
+    a: ["محمد", "أحمد", "إسلام"],
+    c: 2
+  },
+  {
+    q: "بحب إيه أكتر؟",
+    a: ["كرة", "روبلوكس", "رسم"],
+    c: 1
+  },
+  {
+    q: "لوني المفضل؟",
+    a: ["أحمر", "أزرق", "أسود"],
+    c: 1
+  }
+];
+
+let index = 0;
+let score = 0;
+
+const question = document.getElementById("question");
+const answers = document.getElementById("answers");
+const next = document.getElementById("next");
+
+function load() {
+  question.innerText = quiz[index].q;
+  answers.innerHTML = "";
+  next.style.display = "none";
+
+  quiz[index].a.forEach((text, i) => {
+    const btn = document.createElement("button");
+    btn.innerText = text;
+    btn.onclick = () => check(i);
+    answers.appendChild(btn);
+  });
+}
+
+function check(i) {
+  if (i === quiz[index].c) {
+    score++;
+  }
+  next.style.display = "block";
+}
+
+function nextQuestion() {
+  index++;
+  if (index < quiz.length) {
+    load();
+  } else {
+    document.querySelector(".box").innerHTML =
+      `<h2>🎉 خلصت!</h2>
+       <p>درجتك: ${score} / ${quiz.length}</p>
+       <p>${score === quiz.length ? "🔥 تعرفني جامد" : "😅 محتاج تعرفني أكتر"}</p>`;
+  }
+}
+
+load();
